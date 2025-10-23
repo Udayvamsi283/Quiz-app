@@ -1,0 +1,225 @@
+:root {
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --text-dark: #1e293b;
+  --muted: #64748b;
+  --shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* background from public/ (served at /) */
+  background-image: url("../public/heroscreen-20042022-COLORS-DESKTOP-1@2x.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--bg);
+}
+
+.app-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 18, 30, 0.36);
+  z-index: 0;
+}
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  position: relative;
+  z-index: 1;
+}
+.card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.28);
+  padding: 28px;
+  width: 100%;
+  max-width: 760px;
+  backdrop-filter: blur(6px);
+}
+.center-card {
+  text-align: center;
+}
+.title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 600;
+}
+.muted {
+  color: var(--muted);
+}
+.error {
+  color: #dc2626;
+}
+
+.quiz-area {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+
+.question-card {
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.98)
+  );
+  box-shadow: 0 6px 20px rgba(16, 24, 40, 0.04);
+}
+.question-text {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.option {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(248, 250, 252, 0.95)
+  );
+  border: 1px solid rgba(16, 24, 40, 0.06);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 220ms ease;
+  text-align: left;
+}
+.option:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(16, 24, 40, 0.08);
+}
+.option.selected {
+  background: linear-gradient(
+    90deg,
+    rgba(59, 130, 246, 0.12),
+    rgba(147, 51, 234, 0.06)
+  );
+  border: 2px solid var(--accent);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.12);
+  animation: pulse 1200ms infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  gap: 12px;
+}
+.btn {
+  background: linear-gradient(90deg, var(--accent), #9333ea);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.08);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(56, 189, 248, 0.12);
+}
+.btn.secondary {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(247, 250, 252, 0.6)
+  );
+  color: var(--text-dark);
+  border: 1px solid rgba(16, 24, 40, 0.06);
+}
+
+.progress-wrap {
+  width: 100%;
+  height: 8px;
+  background: rgba(2, 6, 23, 0.04);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #9333ea);
+  width: 0%;
+  transition: width 300ms ease-in-out;
+}
+
+.timer {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.result {
+  padding: 28px;
+  text-align: center;
+}
+.score {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.result .message {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .card {
+    padding: 18px;
+    margin: 12px;
+  }
+  .title {
+    font-size: 20px;
+  }
+  .question-text {
+    font-size: 16px;
+  }
+}
